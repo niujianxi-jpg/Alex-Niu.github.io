@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Niu | Factory Director</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif; line-height: 1.7; color: #333; background: #f5f7fa; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+        
+        header { background: linear-gradient(135deg, #1e3a5f 0%, #2c5364 100%); color: #fff; padding: 60px 0; text-align: center; }
+        header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+        header p { font-size: 1.1rem; opacity: 0.9; }
+        
+        section { background: #fff; margin: 30px 0; padding: 35px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        h2 { color: #1e3a5f; font-size: 1.4rem; margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid #e0e6ed; }
+        
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .info-item strong { color: #1e3a5f; display: inline-block; width: 90px; }
+        
+        .skills-list { list-style: none; }
+        .skills-list li { padding: 8px 0; border-bottom: 1px dashed #eee; }
+        .skills-list li:last-child { border-bottom: none; }
+        
+        .tag { display: inline-block; background: #e8eff6; color: #1e3a5f; padding: 5px 14px; border-radius: 20px; margin: 5px 8px 5px 0; font-size: 0.95rem; }
+        
+        blockquote { border-left: 4px solid #2c5364; padding-left: 20px; color: #555; font-style: italic; background: #f8fafb; margin-top: 10px; }
+        
+        footer { text-align: center; padding: 30px; color: #888; font-size: 0.9rem; }
+        
+        .lang-switch { text-align: right; margin-bottom: -40px; position: relative; z-index: 10; }
+        .lang-btn { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 6px 16px; border-radius: 20px; cursor: pointer; margin-left: 8px; transition: 0.3s; }
+        .lang-btn.active { background: #fff; color: #1e3a5f; }
+        
+        .en { display: none; }
+        body.en-mode .zh { display: none; }
+        body.en-mode .en { display: block; }
+        
+        @media(max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
+            section { padding: 20px; }
+            header { padding: 40px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container lang-switch">
+            <button class="lang-btn active" onclick="switchLang('zh')">中文</button>
+            <button class="lang-btn" onclick="switchLang('en')">English</button>
+        </div>
+        <div class="container">
+            <h1 class="zh">牛建喜 · Alex Niu</h1>
+            <h1 class="en">Alex Niu · Jianxi Niu</h1>
+            <p class="zh">Factory Director / 工厂总监</p>
+            <p class="en">Factory Director, NEW HONEST INDUSTRIAL (VIET NAM)</p>
+            <p style="margin-top:8px; font-size:0.95rem; opacity:0.85;">CÒNG TY TNHH NEW HONEST INDUSTRIAL (VIET NAM)</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2 class="zh">📌 关于我</h2>
+            <h2 class="en">📌 About Me</h2>
+            <p class="zh">深耕制造业管理，现任职于越南新诚工业，担任工厂总监。专注于标准化体系建设、数字化运营、团队本土化培养与可持续制造实践。</p>
+            <p class="en">With extensive experience in manufacturing management, I currently serve as Factory Director at NEW HONEST INDUSTRIAL (VIET NAM). My focus includes standard system building, digital operations, local talent development, and sustainable manufacturing.</p>
+            <blockquote class="zh">
+                "质量是底线，安全是红线，效率是生命线。三者平衡，企业才能走得稳、走得远。"
+            </blockquote>
+            <blockquote class="en">
+                "Quality is the bottom line, Safety the red line, Efficiency the lifeline. Balance all three — that's how we grow steadily and far."
+            </blockquote>
+        </section>
+
+        <section>
+            <h2 class="zh">💡 越南制造与工厂管理的思考</h2>
+            <h2 class="en">💡 Thoughts on Manufacturing & Management in Vietnam</h2>
+            <p class="zh">越南制造业正处于快速发展期，机遇与挑战并存。在这里建厂运营，不仅是场地的迁移，更是管理模式的适应性重塑——<strong>标准可以统一，但方法必须落地。</strong>理解本地文化、培养本地骨干、建立适配的流程，远比照搬模式更重要。在ISO体系与数字化工具的支撑下，持续优化流程、严控品质、关注员工成长，让制造在越南不仅"建得成"，更能"做得好、走得远"。</p>
+            <p class="en">Vietnam's manufacturing industry is in a period of rapid growth — full of opportunities as well as challenges. Setting up and running a factory here means more than relocation; it requires management adaptation — <strong>standards can be universal, but methods must be local.</strong> Understanding the culture, developing local talent, and establishing practical processes matters more than copying models. Supported by ISO systems and digital tools, we continuously improve processes, ensure quality, and invest in people — so manufacturing in Vietnam doesn't just exist, it excels and endures.</p>
+        </section>
+
+        <section>
+            <h2 class="zh">🎯 核心能力</h2>
+            <h2 class="en">🎯 Core Competencies</h2>
+            <div>
+                <span class="tag">ISO 9001 质量管理</span>
+                <span class="tag">ISO 14001 环境管理</span>
+                <span class="tag">ERP系统管理</span>
+                <span class="tag">生产运营规划</span>
+                <span class="tag">产能优化</span>
+                <span class="tag">质量体系建设</span>
+                <span class="tag">团队组建与培养</span>
+                <span class="tag">本土化管理</span>
+                <span class="tag">合规与安全管理</span>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="zh">🏢 联系信息</h2>
+            <h2 class="en">🏢 Contact</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong class="zh">公司</strong><strong class="en">Company</strong>：
+                    CÒNG TY TNHH NEW HONEST INDUSTRIAL (VIET NAM)
+                </div>
+                <div class="info-item">
+                    <strong class="zh">职位</strong><strong class="en">Title</strong>：
+                    Factory Director
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p class="zh">© 2026 牛建喜 Alex Niu · 用心制造，诚信共赢</p>
+        <p class="en">© 2026 Alex Niu · Integrity & Excellence in Manufacturing</p>
+    </footer>
+
+    <script>
+        function switchLang(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            if (lang === 'en') {
+                document.body.classList.add('en-mode');
+            } else {
+                document.body.classList.remove('en-mode');
+            }
+        }
+    </script>
+</body>
+</html>
